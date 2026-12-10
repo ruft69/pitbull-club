@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12090c">
+  <title>PITBULL CLUB 2.0</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10090c; --panel:#1c1015; --red:#e3294b; --muted:#b9a8ad; --line:#3a2029; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#fff; background:radial-gradient(ellipse at 50% -15%,#51202d 0,transparent 48%),var(--bg); }
+    header { padding:30px 18px 20px; text-align:center; border-bottom:1px solid var(--line); }
+    .eyebrow { color:#ff8196; font-size:.75rem; letter-spacing:.22em; font-weight:800; }
+    h1 { margin:8px 0 5px; font-size:clamp(2rem,8vw,4rem); letter-spacing:.04em; }
+    h1 span { color:var(--red); }
+    header p { color:var(--muted); margin:0; }
+    main { width:min(100% - 28px,1000px); margin:24px auto 50px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:16px; }
+    button,select { border:1px solid #65303e; border-radius:12px; padding:12px 15px; color:#fff; background:#28131a; font:inherit; }
+    button { cursor:pointer; font-weight:750; transition:transform .15s,background .15s; }
+    button:hover { background:#48202c; transform:translateY(-1px); }
+    button.primary { background:var(--red); border-color:var(--red); color:#fff; }
+    button.primary:hover { background:#ff4263; }
+    .stage { overflow:hidden; border:1px solid var(--line); border-radius:20px; background:var(--panel); box-shadow:0 20px 65px #0008; }
+    .image-wrap { min-height:260px; display:grid; place-items:center; background:linear-gradient(135deg,#25141a,#120b0e); }
+    #dogImage { display:block; width:100%; max-height:650px; min-height:260px; object-fit:contain; }
+    .placeholder { padding:50px 20px; text-align:center; color:var(--muted); }
+    .details { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:15px 17px; }
+    #status { color:var(--muted); font-size:.9rem; }
+    .section { margin-top:22px; padding:18px; border:1px solid var(--line); border-radius:16px; background:#180e12; }
+    h2 { margin:0 0 12px; font-size:1.1rem; }
+    .small { color:var(--muted); font-size:.88rem; line-height:1.5; }
+    .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:9px; }
+    .thumbs button { padding:0; overflow:hidden; height:105px; background:#24151a; }
+    .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+    footer { text-align:center; padding:25px; color:#8f7b82; font-size:.8rem; }
+    @media(max-width:520px) { .toolbar button,.toolbar select { flex:1 1 42%; } .details { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">THE GOOD DOG GALLERY</div>
+    <h1>PITBULL <span>CLUB</span></h1>
+    <p>Big smiles. Blocky heads. All good dogs.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <select id="breedSelect" aria-label="Choose a breed">
+        <option value="pitbull">Pitbull-type dogs</option>
+        <option value="american staffordshire terrier">American Staffordshire Terrier</option>
+        <option value="staffordshire bull terrier">Staffordshire Bull Terrier</option>
+        <option value="american bulldog">American Bulldog</option>
+        <option value="bull terrier">Bull Terrier</option>
+        <option value="american bully">American Bully</option>
+      </select>
+      <button class="primary" id="randomBtn">🎲 Random dog</button>
+      <button id="favoriteBtn">♡ Save favorite</button>
+      <button id="downloadBtn">↓ Download photo</button>
+      <button id="shareBtn">↗ Share</button>
+    </div>
+
+    <section class="stage" aria-live="polite">
+      <div class="image-wrap" id="imageWrap">
+        <div class="placeholder" id="placeholder">🐶<br>Loading a good dog...</div>
+        <img id="dogImage" alt="A pitbull-type dog" hidden>
+      </div>
+      <div class="details">
+        <div><strong id="dogName">Your next good dog</strong><div id="status">Fetching a random photo…</div></div>
+        <span class="small">PITBULL CLUB 2.0</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>♡ Your favorites</h2>
+      <p class="small" id="favoriteNote">Favorites are saved on this device in this browser.</p>
+      <div class="thumbs" id="favorites"></div>
+    </section>
+
+    <section class="section">
+      <h2>Recently viewed</h2>
+      <div class="thumbs" id="history"></div>
+    </section>
+    <p class="small" style="text-align:center;margin-top:18px">Photos are loaded from The Dog API. Breed labels are approximate search categories, not pedigree verification.</p>
+  </main>
+  <footer>MADE FOR PITBULL LOVERS · BE KIND TO ALL DOGS</footer>
+
+<script>
+(() => {
+  const API = 'https://api.thedogapi.com/v1/images/search';
+  const $ = id => document.getElementById(id);
+  const image = $('dogImage');
+  let currentUrl = '';
+  let favorites = readStore('pitbullClubFavorites');
+  let history = readStore('pitbullClubHistory');
+
+  function readStore(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+  function setStatus(message) { $('status').textContent = message; }
+
+  async function loadDog(url = '') {
+    $('placeholder').hidden = false;
+    $('placeholder').textContent = '🐶  Finding a good dog…';
+    image.hidden = true;
+    setStatus('Loading photo…');
+    try {
+      let result;
+      if (url) {
+        result = { url };
+      } else {
+        const breed = $('breedSelect').value;
+        const response = await fetch(`${API}?limit=1&has_breeds=0`);
+        if (!response.ok) throw new Error('Photo service unavailable');
+        const data = await response.json();
+        if (!data.length) throw new Error('No photo found');
+        result = data[0];
+      }
+      currentUrl = result.url;
+      image.onload = () => {
+        image.hidden = false;
+        $('placeholder').hidden = true;
+        setStatus('Looking good. 🐾');
+      };
+      image.onerror = () => {
+        $('placeholder').hidden = false;
+        $('placeholder').textContent = 'Could not load this photo. Try another.';
+        setStatus('Image failed to load.');
+      };
+      image.src = currentUrl;
+      if (!url) {
+        history = [currentUrl, ...history.filter(x => x !== currentUrl)].slice(0, 12);
+        writeStore('pitbullClubHistory', history);
+        renderThumbs('history', history);
+      }
+    } catch (error) {
+      $('placeholder').hidden = false;
+      $('placeholder').textContent = '🐾 Could not fetch a photo. Check your connection and try again.';
+      setStatus(error.message || 'Something went wrong.');
+    }
+  }
+
+  function renderThumbs(target, items) {
+    const container = $(target);
+    container.replaceChildren();
+    if (!items.length) {
+      const note = document.createElement('p');
+      note.className = 'small';
+      note.textContent = target === 'favorites' ? 'No favorites yet. Save a photo you love!' : 'Dogs you view will show up here.';
+      container.append(note);
+      return;
+    }
+    items.forEach(url => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'View saved dog photo');
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Saved dog';
+      button.append(img);
+      button.addEventListener('click', () => loadDog(url));
+      container.append(button);
+    });
+  }
+
+  $('randomBtn').addEventListener('click', () => loadDog());
+  $('breedSelect').addEventListener('change', () => loadDog());
+  $('favoriteBtn').addEventListener('click', () => {
+    if (!currentUrl) return;
+    if (!favorites.includes(currentUrl)) {
+      favorites = [currentUrl, ...favorites].slice(0, 30);
+      writeStore('pitbullClubFavorites', favorites);
+      renderThumbs('favorites', favorites);
+      $('favoriteBtn').textContent = '♥ Saved!';
+    } else {
+      $('favoriteBtn').textContent = '♥ Already saved';
+    }
+  });
+  $('downloadBtn').addEventListener('click', async () => {
+    if (!currentUrl) return;
+    try {
+      const response = await fetch(currentUrl);
+      const blob = await response.blob();
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'pitbull-club-dog.jpg';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch { setStatus('Download unavailable for this photo.'); }
+  });
+  $('shareBtn').addEventListener('click', async () => {
+    if (!currentUrl) return;
+    try {
+      if (navigator.share) await navigator.share({ title: 'PITBULL CLUB', text: 'Check out this good dog!', url: currentUrl });
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(currentUrl); setStatus('Photo link copied.'); }
+      else setStatus('Sharing is not supported in this browser.');
+    } catch (error) { if (error.name !== 'AbortError') setStatus('Could not share this photo.'); }
+  });
+
+  renderThumbs('favorites', favorites);
+  renderThumbs('history', history);
+  loadDog();
+})();
+</script>
+</body>
+</html>
