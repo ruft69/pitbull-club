@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b0d">
+<meta name="description" content="PITBULL CLUB — a photo gallery celebrating pitbull-type dogs and the people who love them.">
+<title>PITBULL CLUB — Good Dogs Only</title>
+<style>
+:root{color-scheme:dark;--bg:#100b0d;--panel:#1b1215;--panel2:#28171e;--red:#f0445e;--pink:#ff8293;--cream:#fff4ed;--muted:#bcaeb1;--line:#39252c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#100b0ded;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:68px;width:min(1160px,calc(100% - 30px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;letter-spacing:.09em;text-decoration:none}.brand b{color:var(--red)}.paw{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:11px;background:var(--red)}
+.navlinks{display:flex;gap:22px}.navlinks a{color:var(--muted);font-size:.9rem;font-weight:700;text-decoration:none}.navlinks a:hover{color:white}
+.navfav,.btn{border:1px solid #653443;background:#29171e;color:white;border-radius:12px;padding:11px 15px;font-weight:800}.navfav{border-radius:999px}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover,.navfav:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.wrap{width:min(1160px,calc(100% - 30px));margin:auto}
+.hero{padding:65px 0 48px;background:radial-gradient(ellipse at 82% 0,#65233355,transparent 45%)}
+.herogrid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.kicker{color:var(--pink);font-size:.75rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(3.2rem,7vw,6rem);line-height:.92;letter-spacing:-.07em;margin:18px 0;font-weight:1000}h1 span{color:var(--red)}
+.hero p{max-width:520px;color:var(--muted);font-size:1.05rem;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.heroimg{height:370px;position:relative;overflow:hidden;border:1px solid #653443;border-radius:25px;background:#28171e;box-shadow:0 25px 70px #0008}
+.heroimg img{width:100%;height:100%;object-fit:cover}.heroimg:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#100b0de8)}
+.herotag{position:absolute;z-index:1;bottom:20px;left:22px;font-weight:900;font-size:1.2rem}
+.section{padding:38px 0 65px}.heading{margin-bottom:20px}.heading h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.05em;margin:8px 0}.heading p{color:var(--muted);margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}.tools input,.tools select{flex:1 1 190px;min-width:0;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:12px 14px;outline:none}.tools input:focus,.tools select:focus{border-color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);padding:8px 13px;font-size:.84rem;font-weight:800}.chip.active,.chip:hover{background:#54202d;border-color:#9b3b51;color:white}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel);transition:.2s}.card:hover{transform:translateY(-4px);border-color:#794052}.photo{width:100%;height:255px;display:block;object-fit:cover;background:#28171e;cursor:zoom-in}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px}.dogname{font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dogsub{font-size:.75rem;color:var(--muted);margin-top:3px}.heart{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);border-radius:50%;background:#2a1920;color:white;font-size:19px}.heart.saved{color:#ff8293;background:#5b1e30;border-color:#b53b58}
+.empty{grid-column:1/-1;padding:45px 15px;text-align:center;color:var(--muted);border:1px dashed #583541;border-radius:16px}
+.center{text-align:center;margin-top:24px}
+.band{padding:55px 0;background:linear-gradient(110deg,#28151d,#1a1115 60%,#2b151e);border-block:1px solid var(--line)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:21px;border:1px solid #57313d;background:#1c1116;border-radius:16px}.feature .emoji{font-size:1.6rem}.feature h3{margin:12px 0 7px}.feature p{color:var(--muted);font-size:.9rem;line-height:1.6}.feature a{color:var(--pink);font-weight:800;text-decoration:none;font-size:.85rem}
+.about{padding:60px 0}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.about h2{font-size:2.2rem;letter-spacing:-.05em;margin:10px 0}.about p,.note{color:var(--muted);line-height:1.75}.note{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#927f85;font-size:.8rem}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#070506ee;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modalbox{width:min(900px,100%);max-height:94vh;overflow:auto;border:1px solid #603342;border-radius:18px;background:var(--panel)}.modalhead,.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px}.modalimg{display:block;width:100%;max-height:68vh;object-fit:contain;background:#080608}.close{border:1px solid var(--line);background:#2a1920;color:white;border-radius:9px;width:38px;height:38px;font-size:21px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:50;background:#fff4ed;color:#1b1014;border-radius:99px;padding:11px 16px;font-weight:850;font-size:.85rem;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:780px){.herogrid,.aboutgrid{grid-template-columns:1fr}.heroimg{height:310px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:.8rem}}
+@media(max-width:520px){.navlinks{display:none}.hero{padding-top:43px}h1{font-size:3.5rem}.heroimg{height:250px}.gallery{gap:10px}.photo{height:175px}.cardfoot{padding:9px}.dogname{font-size:.83rem}.heart{width:33px;height:33px;flex-basis:33px}.tools>*{flex-basis:100%!important}.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#top"><span class="paw">🐾</span>PITBULL <b>CLUB</b></a>
+<div class="navlinks"><a href="#gallery">Discover</a><a href="#favorites">Favorites</a><a href="#about">About</a></div>
+<button class="navfav" id="goFav">♡ Favorites <span id="favCount">0</span></button>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap herogrid">
+<div><div class="kicker">A little corner for good dogs</div><h1>BIG LOVE.<br><span>BLOCKY</span> HEADS.</h1>
+<p>Welcome to the club. Discover good-looking dogs, find your favorite faces, and celebrate the goofy, loyal, big-hearted pups that make life better.</p>
+<div class="actions"><button class="btn primary" id="explore">Explore the gallery ↓</button><button class="btn" id="surprise">🎲 Surprise me</button></div>
+</div>
+<div class="heroimg"><img id="heroImage" src="https://images.dog.ceo/breeds/terrier-staffordshire/n02093256_100.jpg" alt="Staffordshire-type dog"><div class="herotag">THE GOOD DOG GALLERY 🐶</div></div>
+</div></section>
+<section class="section" id="gallery"><div class="wrap">
+<div class="heading"><div class="kicker">Meet the crew</div><h2>Find your kind of good dog.</h2><p>Fresh faces, familiar favorites, and plenty of personality.</p></div>
+<div class="tools"><input id="search" type="search" placeholder="Search a breed…" aria-label="Search breed"><select id="breedSelect" aria-label="Filter by breed"><option value="pitbull">All pitbull-type dogs</option></select><button class="btn" id="shuffle">↻ Shuffle</button></div>
+<div class="chips" id="chips">
+<button class="chip active" data-filter="pitbull">Pitbull family</button><button class="chip" data-filter="amstaff">AmStaff</button><button class="chip" data-filter="staffy">Staffy</button><button class="chip" data-filter="bulldog">Bulldog</button><button class="chip" data-filter="bullterrier">Bull Terrier</button><button class="chip" data-filter="all">All breeds</button>
+</div>
+<div class="gallery" id="grid"><div class="empty">🐾 Bringing in the good dogs…</div></div>
+<div class="center"><button class="btn primary" id="more">Load more good dogs</button></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="heading"><div class="kicker">More than a pretty face</div><h2>Good dogs deserve good humans.</h2><p>A few useful places to learn, care, and help.</p></div>
+<div class="features">
+<article class="feature"><div class="emoji">📚</div><h3>Learn about breeds</h3><p>Explore breed histories, traits, and care needs from established canine organizations.</p><a href="https://www.akc.org/dog-breeds/" target="_blank" rel="noopener">Explore breed guides ↗</a></article>
+<article class="feature"><div class="emoji">🏡</div><h3>Give a dog a home</h3><p>Thinking about adopting? Search shelters and rescues for dogs waiting for a family.</p><a href="https://www.petfinder.com/" target="_blank" rel="noopener">Visit Petfinder ↗</a></article>
+<article class="feature"><div class="emoji">🩺</div><h3>Care starts with knowledge</h3><p>Find practical information about health, nutrition, and everyday dog care.</p><a href="https://www.petmd.com/dog" target="_blank" rel="noopener">Read dog care advice ↗</a></article>
+</div></div></section>
+<section class="about" id="about"><div class="wrap aboutgrid"><div><div class="kicker">A note from the club</div><h2>Every dog deserves a fair shake.</h2><p>PITBULL CLUB is a little celebration of pitbull-type dogs and the people who love them. Browse photos, save the faces that make you smile, and share the love.</p><p>“Pitbull” is often used as an umbrella term for different breeds and mixes. A photo or appearance alone cannot confirm a dog's breed, history, or temperament.</p></div><div class="note"><strong>Love the dog in front of you. 🐶</strong><br>Breed labels come from the photo service's metadata when available. They are not pedigree verification, and individual dogs are always more than a label.</div></div></section>
+</main>
+<section class="section" id="favorites" style="padding-top:0"><div class="wrap"><div class="heading"><div class="kicker">Your collection</div><h2>Favorite good dogs.</h2><p>Saved on this device in this browser.</p></div><div class="gallery" id="favGrid"><div class="empty">Save a dog from the gallery and it will show up here.</div></div></div></section>
+<footer>MADE WITH ❤️ FOR GOOD DOGS EVERYWHERE · PITBULL CLUB</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Dog photo viewer"><div class="modalbox"><div class="modalhead"><strong id="modalTitle">A very good dog</strong><button class="close" id="close" aria-label="Close">×</button></div><img class="modalimg" id="modalImg" alt="Dog photo"><div class="modalfoot"><span id="modalBreed">Good dog</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="modalSave">♡ Save</button><button class="btn" id="download">↓ Download</button><button class="btn primary" id="share">↗ Share</button></div></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const API='https://api.thedogapi.com/v1', $=id=>document.getElementById(id);
+const groups={pitbull:['american staffordshire terrier','staffordshire bull terrier','american bulldog','bull terrier','american bully','staffordshire terrier'],amstaff:['american staffordshire terrier','staffordshire terrier'],staffy:['staffordshire bull terrier'],bulldog:['american bulldog'],bullterrier:['bull terrier']};
+let breeds=[],dogs=[],favorites=read('pc_favorites'),filter='pitbull',breedId='',active=null,busy=false;
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function persist(){try{localStorage.setItem('pc_favorites',JSON.stringify(favorites))}catch(e){}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function breedName(d){return d.breeds?.[0]?.name||'Good dog'}
+function fav(url){return favorites.some(x=>x.url===url)}
+function updateFav(){ $('favCount').textContent=favorites.length;renderFavorites() }
+function renderFavorites(){let box=$('favGrid');box.replaceChildren();if(!favorites.length){box.innerHTML='<div class="empty">Save a dog from the gallery and it will show up here.</div>';return}favorites.forEach(d=>{let c=document.createElement('article');c.className='card';let im=document.createElement('img');im.className='photo';im.src=d.url;im.alt=d.name||'Favorite dog';im.onclick=()=>openPhoto({url:d.url,breeds:[{name:d.name||'Good dog'}]});let foot=document.createElement('div');foot.className='cardfoot';let n=document.createElement('div');n.className='dogname';n.textContent=d.name||'Good dog';let b=document.createElement('button');b.className='heart saved';b.textContent='♥';b.onclick=()=>toggle({url:d.url,breeds:[{name:d.name||'Good dog'}]});foot.append(n,b);c.append(im,foot);box.append(c)})}
+function idsFor(f){let names=groups[f]||groups.pitbull;return breeds.filter(b=>names.some(n=>b.name.toLowerCase()===n||b.name.toLowerCase().includes(n))).map(b=>b.id)}
+function render(){let box=$('grid');box.replaceChildren();let q=$('search').value.trim().toLowerCase();let list=dogs.filter(d=>(!q||breedName(d).toLowerCase().includes(q))&&(!breedId||String(d.breeds?.[0]?.id)===breedId));if(!list.length){box.innerHTML='<div class="empty">No matching photos found. Try another filter or shuffle again.</div>';return}list.forEach(d=>{let c=document.createElement('article');c.className='card';let im=document.createElement('img');im.className='photo';im.src=d.url;im.alt=breedName(d);im.loading='lazy';im.onclick=()=>openPhoto(d);let f=document.createElement('div');f.className='cardfoot';let lab=document.createElement('div');lab.style.minWidth='0';let n=document.createElement('div');n.className='dogname';n.textContent=breedName(d);let sub=document.createElement('div');sub.className='dogsub';sub.textContent='PITBULL CLUB PICK';lab.append(n,sub);let h=document.createElement('button');h.className='heart'+(fav(d.url)?' saved':'');h.textContent=fav(d.url)?'♥':'♡';h.setAttribute('aria-label','Toggle favorite');h.onclick=()=>toggle(d);f.append(lab,h);c.append(im,f);box.append(c)})}
+async function load(reset){if(busy)return;busy=true;if(reset){dogs=[];$('grid').innerHTML='<div class="empty">🐾 Finding good dogs…</div>'}$('more').disabled=true;$('more').textContent='Finding more…';try{let ids=breedId?[Number(breedId)]:idsFor(filter);let data=[];if(filter==='all'&&!breedId){let r=await fetch(API+'/images/search?limit=12&has_breeds=1&order=RANDOM');if(!r.ok)throw Error();data=await r.json()}else{if(!ids.length)throw Error('No matching breed records');let picks=ids.sort(()=>Math.random()-.5).slice(0,Math.min(5,ids.length));let sets=await Promise.all(picks.map(id=>fetch(API+'/images/search?limit=5&breed_ids='+id+'&order=RANDOM').then(r=>r.ok?r.json():[]).catch(()=>[])));data=sets.flat().sort(()=>Math.random()-.5)}let seen=new Set(dogs.map(d=>d.url));data.forEach(d=>{if(d.url&&!seen.has(d.url)){dogs.push(d);seen.add(d.url)}});dogs=dogs.slice(0,60);render();if(!dogs.length)throw Error()}catch(e){if(!dogs.length)$('grid').innerHTML='<div class="empty">Could not load photos right now. Check your connection and try again.</div>';else toast('Could not load more photos right now.')}finally{busy=false;$('more').disabled=false;$('more').textContent='Load more good dogs'}}
+async function getBreeds(){try{let r=await fetch(API+'/breeds');if(!r.ok)throw Error();breeds=await r.json();let s=$('breedSelect');breeds.filter(b=>groups.pitbull.some(n=>b.name.toLowerCase()===n||b.name.toLowerCase().includes(n))).sort((a,b)=>a.name.localeCompare(b.name)).forEach(b=>{let o=document.createElement('option');o.value=b.id;o.textContent=b.name;s.append(o)})}catch(e){toast('Breed list unavailable; try again later')}}
+function toggle(d){let i=favorites.findIndex(x=>x.url===d.url);if(i>=0){favorites.splice(i,1);toast('Removed from favorites')}else{favorites.unshift({url:d.url,name:breedName(d)});favorites=favorites.slice(0,100);toast('Saved to favorites ♥')}persist();updateFav();render();if(active?.url===d.url)$('modalSave').textContent=fav(d.url)?'♥ Saved':'♡ Save'}
+function openPhoto(d){active=d;$('modalImg').src=d.url;$('modalTitle').textContent=breedName(d);$('modalBreed').textContent=breedName(d);$('modalSave').textContent=fav(d.url)?'♥ Saved':'♡ Save';$('modal').classList.add('open')}
+function close(){ $('modal').classList.remove('open') }
+async function downloadPhoto(){if(!active)return;try{let r=await fetch(active.url);if(!r.ok)throw Error();let blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='pitbull-club-good-dog.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Photo downloaded')}catch(e){window.open(active.url,'_blank','noopener');toast('Opened photo in a new tab')}}
+async function sharePhoto(){if(!active)return;try{if(navigator.share)await navigator.share({title:'PITBULL CLUB',text:'Check out this good dog!',url:active.url});else if(navigator.clipboard){await navigator.clipboard.writeText(active.url);toast('Photo link copied!')}else toast('Sharing unavailable')}catch(e){if(e.name!=='AbortError')toast('Could not share photo')}}
+function setFilter(f){filter=f;breedId='';$('breedSelect').value='pitbull';document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));load(true)}
+$('chips').onclick=e=>{let b=e.target.closest('[data-filter]');if(b)setFilter(b.dataset.filter)};
+$('breedSelect').onchange=()=>{breedId=$('breedSelect').value==='pitbull'?'':$('breedSelect').value;filter='pitbull';document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter==='pitbull'));load(true)};
+$('search').oninput=render;$('shuffle').onclick=()=>load(true);$('more').onclick=()=>load(false);$('explore').onclick=()=>$('gallery').scrollIntoView({behavior:'smooth'});
+$('surprise').onclick=()=>{if(dogs.length)openPhoto(dogs[Math.floor(Math.random()*dogs.length)]);else load(true)};
+$('goFav').onclick=()=>$('favorites').scrollIntoView({behavior:'smooth'});
+$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.onkeydown=e=>{if(e.key==='Escape')close()};
+$('modalSave').onclick=()=>{if(active)toggle(active)};$('download').onclick=downloadPhoto;$('share').onclick=sharePhoto;
+updateFav();getBreeds().then(()=>load(true));
+})();
+</script>
+</body>
+</html>
